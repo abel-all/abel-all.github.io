@@ -34,7 +34,7 @@ const Header = () => {
   return (
     <>
       <div
-        className={`md:hidden fixed h-full z-[1] top-0 left-0 duration-500 bg-background overflow-x-hidden flex flex-col justify-between ${
+        className={`md:hidden fixed h-full z-20 top-0 left-0 duration-500 bg-background overflow-x-hidden flex flex-col justify-between ${
           isClicked ? "w-full" : "w-0"
         }`}
       >
@@ -72,7 +72,7 @@ const Header = () => {
         </div>
       </div>
       <header
-        className={`fixed left-1/2 transform -translate-x-1/2 w-full flex items-center max-md:justify-between gap-16 max-lg:gap-12 p-2 bg-background transition-all duration-500 ease-in-out ${
+        className={`fixed z-10 left-1/2 transform -translate-x-1/2 w-full flex items-center max-md:justify-between gap-16 max-lg:gap-12 p-2 bg-background transition-all duration-500 ease-in-out ${
           isScrolled
             ? "top-6 rounded-full max-w-fit border border-[#343434]"
             : "top-0 rounded-none max-w-full border border-[#343434]"
