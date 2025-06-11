@@ -1,29 +1,21 @@
 import Image from "next/image";
-import profileImage from "@/public/profile1.svg";
+import profileImage from "@/public/profile2.svg";
+import CustomButton from "../CustomButton";
 
 const HeroSection = () => {
   return (
-    <div className="hero-section-container flex flex-col items-center justify-center relative">
+    <div className="flex flex-col items-center justify-center">
       <Image
+        priority={true}
         className="max-sm:w-[20.08875rem] max-md:w-[26.785rem]"
         src={profileImage}
         alt="profile image"
       />
-      <div className="text-container absolute bottom-[-8.625rem] max-md:bottom-[-12.25rem] max-sm:bottom-[-10.3125rem] flex flex-col items-center">
-        <div className="name-text font-bold text-[4.5rem] tracking-[-0.22rem] leading-[5.25rem] max-md:text-[4rem] max-md:tracking-[-0.15625rem] max-md:leading-[4.5rem] max-sm:text-[3rem] max-sm:tracking-[-0.125rem] max-sm:leading-[3.25rem] text-center text-blue-100">
-          Software developer
-          <br />
-          <span className="flex max-md:flex-col items-center justify-center max-md:gap-4 gap-6 text-foreground">
-            specializing in
-            <video
-              className="h-16 rounded-full"
-              src="/skillsvideo.mp4"
-              autoPlay
-              loop
-              muted
-            ></video>
-          </span>
+      <div className="text-container flex flex-col items-center gap-2 px-4">
+        <div className="-mt-10 font-bold text-blue-100 text-[3.4rem] tracking-[-0.255rem] leading-[4.25rem] max-md:text-[2.975rem] max-md:tracking-[-0.2125rem] max-md:leading-[3.825rem] max-sm:text-[2.55rem] max-sm:tracking-[-0.17rem] max-sm:leading-[3.4rem] text-center">
+          Software Developer
         </div>
+        <CustomButton classeNames="w-full hover:bg-blue-100 text-foreground hover:text-black" title="Download Resume"/>
       </div>
     </div>
   );

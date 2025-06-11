@@ -12,9 +12,11 @@ export default {
         background: "var(--background)",
         foreground: "var(--foreground)",
         blue: {
-          100: "#B2D7FC",
-          200: "#2496ED"
-        }
+          100: "#61cdff",
+          200: "#2496ED",
+          300: "#007DFE",
+        },
+        borderColor: "#303030"
       },
     },
   },

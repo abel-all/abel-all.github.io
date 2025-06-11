@@ -7,7 +7,7 @@ export default function Home() {
   return (
     <div className="container mx-auto flex flex-col gap-28 mt-28 h-[4000px]">
       <HeroSection />
-      <FrameworkGrid />
+      {/* <FrameworkGrid /> */}
       {/* <div className="skills-container mt-40">
         <div className="skills-row-container flex flex-col gap-3">
           <div className="first-row flex gap-3">
