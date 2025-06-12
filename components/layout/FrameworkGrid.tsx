@@ -1,32 +1,46 @@
 import React from "react";
-import Image from "next/image";
+import StackIcon from "tech-stack-icons";
 
 const FrameworkGrid = () => {
   const frameworks = [
-    { name: "React", icon: "/icons/react.svg" },
-    { name: "Vue", icon: "/icons/vue.svg" },
-    { name: "Next.js", icon: "/icons/nextjs.svg" },
-    { name: "Angular", icon: "/icons/angular.svg" },
-    // Add more frameworks or tools with their respective icons
+    { name: "react"},
+    { name: "nodejs"},
+    { name: "expressjs"},
+    { name: "typescript"},
+    { name: "c++"},
+    { name: "figma"},
+    { name: "mongodb"},
+    { name: "jest"},
+    { name: "nextjs2"},
+    { name: "cypress"},
+    { name: "css3"},
+    { name: "docker"},
+    { name: "git"},
+    { name: "html5"},
+    { name: "jira"},
+    { name: "js"},
+    { name: "mariadb"},
+    { name: "materialui"},
+    { name: "linux"},
+    { name: "postman"},
+    { name: "redux"},
+    { name: "tailwindcss"},
+    { name: "vitejs"},
+    { name: "shadcnui"},
   ];
+  
 
   return (
-    <div className="bg-black text-white py-16">
-      <div className="text-center mb-8">
-        <h2 className="text-lg font-semibold">Powering your favorite frameworks and tools</h2>
+    <div id="teckStack" className="flex flex-col gap-5 justify-center items-center">
+      <div className="text-2xl font-medium text-foreground">
+        Tech Stack
       </div>
-      <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-6 justify-items-center">
-        {frameworks.map((framework) => (
-          <div key={framework.name} className="flex flex-col items-center">
-            <Image
-            width={48}
-            height={48}
-              src={framework.icon}
-              alt={framework.name}
-              className=" object-contain skill-image"
-            />
-          </div>
-        ))}
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-1 w-full">
+            {frameworks.map(({name}, index) => (
+            <div key={index} className="flex justify-center items-center h-20 bg-borderColor">
+              <StackIcon className="cursor-pointer w-14 h-14 grayscale hover:grayscale-0 transition duration-300" name={name}/>
+            </div>
+            ))}
       </div>
     </div>
   );

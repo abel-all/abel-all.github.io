@@ -16,6 +16,9 @@ const HeroSection = () => {
           Software Developer
         </div>
         <CustomButton classeNames="w-full hover:bg-blue-100 text-foreground hover:text-black" title="Download Resume"/>
+        <div className="text-sm max-sm:text-xs font-thin text-white/70 mt-1 text-center">
+          with a solid foundation in <span className="text-blue-100/90"> C/C++ </span> and hands-on experience in <span className="text-blue-100/90"> web development</span>.
+        </div>
       </div>
     </div>
   );

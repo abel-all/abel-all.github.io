@@ -8,8 +8,8 @@ import CustomButton from "../CustomButton";
 
 const navLink = [
   { link: "#", nav: "About" },
+  { link: "#teckStack", nav: "Skills" },
   { link: "#", nav: "Projects" },
-  { link: "#", nav: "Skills" },
   { link: "#", nav: "Certifications" },
   { link: "#", nav: "Education" },
 ];
@@ -62,8 +62,8 @@ const Header = () => {
             ))}
           </ul>
         </div>
-        <div className="px-5 py-4 border border-transparent border-t-borderColor ">
-          <CustomButton classeNames="w-full" title="Resume ⬇"/>
+        <div className="px-5 py-4 border border-transparent border-t-borderColor">
+          <CustomButton classeNames="w-full hover:bg-blue-100 text-foreground hover:text-black" title="Resume ⬇"/>
         </div>
       </div>
       <header
