@@ -38,7 +38,7 @@ const FrameworkGrid = () => {
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-1 w-full">
             {frameworks.map(({name}, index) => (
             <div key={index} className="flex justify-center items-center h-20 bg-borderColor">
-              <StackIcon className="cursor-pointer w-14 h-14 grayscale hover:grayscale-0 transition duration-300" name={name}/>
+              <StackIcon className="cursor-pointer w-14 h-14" name={name}/>
             </div>
             ))}
       </div>
