@@ -34,3 +34,26 @@ body {
 .skill-image:hover {
   transform: scale(1.1);
 }
+
+@layer utilities {
+  .scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hidden {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes slide-in {
+    from {
+        top: -100%;
+    }
+    to {
+        top: 0;
+    }
+}
+
+.slide-in {
+    animation: slide-in 5s forwards;
+}

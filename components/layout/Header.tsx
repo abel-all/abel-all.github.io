@@ -9,9 +9,9 @@ import CustomButton from "../CustomButton";
 const navLink = [
   { link: "#", nav: "About" },
   { link: "#teckStack", nav: "Skills" },
-  { link: "#", nav: "Projects" },
-  { link: "#", nav: "Certifications" },
-  { link: "#", nav: "Education" },
+  { link: "#projects", nav: "Projects" },
+  { link: "#certifications", nav: "Certifications" },
+  { link: "#education", nav: "Education" },
 ];
 
 const Header = () => {
