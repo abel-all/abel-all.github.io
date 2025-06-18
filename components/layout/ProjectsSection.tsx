@@ -9,7 +9,7 @@ const ProjectsSection = () => {
         <div className="text-2xl font-medium text-foreground">
             Projects I have worked on
         </div>
-        <div className='project-cards-container  h-[43.125rem] w-full relative overflow-y-auto scrollbar-hidden'>
+        <div className='project-cards-container  h-[34rem] max-md:h-[42rem] w-full relative overflow-y-auto scrollbar-hidden'>
             <div className='flex flex-col gap-[9.125rem] items-center justify-center'>
                 {projectsCardDetails.map(({title, category, description, image, top}, index) => (
                     <div key={index} className={`bg-borderColor text-white  border-t-2 border-black w-full max-w-5xl min-h-[34rem] flex max-md:flex-col justify-between overflow-hidden sticky ${top}`}>
