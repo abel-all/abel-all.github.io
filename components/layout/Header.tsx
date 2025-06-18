@@ -1,7 +1,4 @@
 "use client";
-import Image from "next/image";
-import arrow from "@/public/arrow-up-right.svg";
-import download from "@/public/download.svg";
 import { Fragment, useEffect, useState } from "react";
 import Logo from "./logo";
 import CustomButton from "../CustomButton";

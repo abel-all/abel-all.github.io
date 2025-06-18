@@ -4,11 +4,6 @@ import React, { useEffect, useState } from 'react'
 import fpk from "@/public/edu/fpk.jpg"
 import school1337 from "@/public/edu/1337.jpg"
 
-const educations = [
-    {school: "42", field: "cs"},
-    {school: "42", field: "cs"},
-]
-
 const EducationSection = () => {
 
     const [isNextSchool, setIsNextSchool] = useState<boolean>(false)
