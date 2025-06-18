@@ -6,7 +6,7 @@ import ProjectsSection from "@/components/layout/ProjectsSection";
 
 export default function Home() {
   return (
-    <div className="container mx-auto px-6 flex flex-col gap-28 mt-28 h-[4000px]">
+    <div className="container mx-auto px-6 flex flex-col gap-28 mt-28">
       <HeroSection />
       <FrameworkGrid />
       <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">

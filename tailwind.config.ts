@@ -16,7 +16,7 @@ export default {
           200: "#2496ED",
           300: "#007DFE",
         },
-        borderColor: "#303030"
+        borderColor: "#2C2C2E"
       },
     },
   },

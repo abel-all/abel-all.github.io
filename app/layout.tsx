@@ -21,7 +21,7 @@ const productSansRegular = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Abdessamad",
+  title: "Abdessamad El Allali",
   description: "A Fullstack Web Developer",
 };
 
