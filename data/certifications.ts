@@ -7,7 +7,7 @@ import freeCodeCamp from "@/public/certs/freeCodeCamp.png"
 
 export const certifications = [
     {
-        title: "from 42",
+        title: "1337",
         certifications: [
             {image: level9, link: "https://www.credly.com/org/42/badge/42-cursus-junior-developer-level-9", title: "Junior Developer - Level 9"},
             {image: level10, link: "https://www.credly.com/org/42/badge/42-cursus-junior-developer-level-10", title: "Junior Developer - Level 10"},
@@ -17,7 +17,7 @@ export const certifications = [
         ]
     },
     {
-        title: "from 42",
+        title: "FreeCodeCamp",
         certifications: [
             {image: freeCodeCamp, link: "https://www.freecodecamp.org/certification/abel-all/back-end-development-and-apis", title: "BackEnd Development and APIs"},
         ]

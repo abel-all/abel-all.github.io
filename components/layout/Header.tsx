@@ -60,7 +60,7 @@ const Header = () => {
           </ul>
         </div>
         <div className="px-5 py-4 border border-transparent border-t-borderColor">
-          <CustomButton classeNames="w-full hover:bg-blue-100 text-foreground hover:text-black" title="Resume ⬇"/>
+          <CustomButton classeNames="w-full hover:bg-blue-100 text-foreground hover:text-black" title="Resume ⬇" redirectLink="https://drive.google.com/file/d/1WwrS7MHpyWU7xQzIXWrOf2j0Gdi7UYT8/view?usp=sharing"/>
         </div>
       </div>
       <header

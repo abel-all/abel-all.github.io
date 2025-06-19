@@ -11,7 +11,7 @@ const ProjectsSection = () => {
         </div>
         <div className='project-cards-container  h-[34rem] max-md:h-[42rem] w-full relative overflow-y-auto scrollbar-hidden'>
             <div className='flex flex-col gap-[9.125rem] items-center justify-center'>
-                {projectsCardDetails.map(({title, category, description, image, top}, index) => (
+                {projectsCardDetails.map(({title, category, description, image, top, link}, index) => (
                     <div key={index} className={`bg-borderColor text-white  border-t-2 border-black w-full max-w-5xl min-h-[34rem] flex max-md:flex-col justify-between overflow-hidden sticky ${top}`}>
                         <div className='card-content flex top flex-col justify-between px-10 max-md:px-6 py-14 max-md:py-10 flex-1 min-w-0'>
                             <div className='text-blue-100 card-title-category mb-6'>
@@ -26,7 +26,7 @@ const ProjectsSection = () => {
                                 <div className='card-description text-xl max-md:text-lg leading-relaxed font-medium'>
                                     {description}
                                 </div>
-                                <CustomButton classeNames={`border-white hover:bg-blue-100 text-foreground hover:text-black`} title="see project"/>
+                                <CustomButton classeNames={`border-white hover:bg-blue-100 text-foreground hover:text-black`} title="see project" redirectLink={link}/>
                             </div>
                         </div>
                         

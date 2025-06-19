@@ -34,7 +34,7 @@ const EducationSection = () => {
                 {!isNextSchool ? 
                     <Image 
                         className='object-cover'
-                        src={fpk}
+                        src={school1337}
                         alt='test'
                         fill
                         sizes='(max-width: 768px) 100vw, 208px'
@@ -42,7 +42,7 @@ const EducationSection = () => {
                 : 
                     <Image 
                         className='object-cover'
-                        src={school1337}
+                        src={fpk}
                         alt='test'
                         fill
                         sizes='(max-width: 768px) 100vw, 288px'
