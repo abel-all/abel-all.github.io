@@ -23,8 +23,15 @@ const HeroSection = () => {
   //   </div>
   // );
   return (
+    <div>
+      <div className="title">
+        <div className="">
+          
+        </div>
+      </div>
     <div className="bg-red-700 w-full h-[500px]">
 
+    </div>
     </div>
   )
 };
