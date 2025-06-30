@@ -71,6 +71,7 @@ const Header = () => {
         }`}
       >
         <Logo />
+        <CustomButton classeNames="font-bold hover:bg-blue-100 text-foreground hover:text-black" title="Resume ⬇" redirectLink="https://drive.google.com/file/d/1WwrS7MHpyWU7xQzIXWrOf2j0Gdi7UYT8/view?usp=sharing" />
       </header>
     </>
   );
