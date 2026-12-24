@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+</script>
+<title data-fr="Abdessamad El Allali — Développeur logiciel">Abdessamad El Allali — Software Developer</title>
+<meta name="description" data-fr="Portfolio d’Abdessamad El Allali, développeur logiciel spécialisé en C, en C++ et en développement web." content="Portfolio of Abdessamad El Allali, a software developer with a background in C, C++ and web development.">
+<style>
+  :root { --bg: #fcfcfc; --text: #1b1b1b; --muted: #64676d; --accent: #3450e0; --line: #dcdee6; color-scheme: light; }
+  :root[data-theme="dark"] { --bg: #181818; --text: #ececec; --muted: #a2a4aa; --accent: #93a5ff; --line: #34363d; color-scheme: dark; }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    overflow-wrap: break-word;
+  }
+  .page { max-width: 40rem; margin: 0 auto; padding: 4rem 1.25rem 3rem; }
+
+  a { color: inherit; text-underline-offset: 4px; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+  a:hover { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  h1, h2, h3 { line-height: 1.25; letter-spacing: -0.01em; }
+  h1 { position: relative; display: flex; align-items: center; gap: 0.9rem; font-size: 2.5rem; margin: 0 0 1rem; }
+  .square { width: 2rem; height: 2rem; flex: none; }
+  .square::before { content: ""; display: block; width: 100%; height: 100%; background: var(--accent); pointer-events: none; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .square:hover::before { animation: turn 3.5s ease-in-out -1.925s infinite; }
+  }
+  @keyframes turn {
+    0%, 55%   { transform: rotate(0deg) scale(1); border-radius: 0; }
+    75%       { transform: rotate(45deg) scale(0.8); border-radius: 50%; }
+    95%, 100% { transform: rotate(90deg) scale(1); border-radius: 0; }
+  }
+  h2 { font-size: 1.5rem; margin: 3.5rem 0 1.25rem; }
+  h3 { font-size: 1.0625rem; margin: 0; }
+  p { margin: 0 0 1rem; }
+  .meta { color: var(--muted); font-size: 0.93rem; margin: 0.15rem 0 0.5rem; }
+  h3 ~ .meta:last-of-type { margin: 0; }
+  h3 + .meta + p { margin-bottom: 0.25rem; }
+
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+
+  ul { list-style: none; margin: 0; padding: 0; }
+
+  /* line beside each section's content, one icon per entry */
+  .data { --gap: 1.75rem; border-left: 2px solid var(--line); padding-left: var(--gap); }
+  .data > :last-child, .data > :last-child > :last-child { margin-bottom: 0; }
+  .entry { position: relative; margin: 0 0 1.5rem; }
+  .job { margin-bottom: 2.25rem; }
+  .icon {
+    position: absolute; top: -2px; left: calc(-1 * var(--gap) - 1px - 1rem);
+    width: 2rem; height: 2rem; padding: 0.375rem;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+    color: var(--accent); fill: none; stroke: currentColor;
+    stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .job .icon { top: -5px; }
+
+  .actions {
+    position: fixed; top: 1rem; right: 1rem; z-index: 1;
+    display: flex;
+  }
+  .actions > * {
+    display: flex;
+    background: none; border: 0; padding: 0.4rem; cursor: pointer;
+  }
+  .actions .icon { position: static; }
+  .actions a, .actions .language {
+    font-family: inherit; color: var(--text);
+    align-items: center; gap: 0.5rem; font-size: 0.9rem;
+    height: 2rem; margin: 0.4rem; padding: 0 0.625rem;
+    border: 1px solid var(--line);
+    text-decoration: none; background: var(--bg); border-radius: 8px;
+  }
+  .actions a .icon, .language .icon {
+    width: calc(1.25rem - 2px); height: auto; padding: 0; border: 0; border-radius: 0;
+  }
+  [data-theme="light"] .toggle .sun,
+  [data-theme="dark"] .toggle .moon { display: none; }
+  .actions a:hover, .language:hover, .toggle:hover .icon { border-color: var(--accent); color: var(--accent); }
+
+  footer { color: var(--muted); font-size: 0.9rem; margin-top: 4rem; }
+
+  @media (min-width: 52rem) {
+    .square { position: absolute; right: calc(100% + 1.25rem); }
+    .data { --gap: calc(2.25rem - 1px); margin-left: calc(-2.25rem - 1px); }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 3c3 2 4.5 5.5 4.5 9v4h-9v-4C7.5 8.5 9 5 12 3zM7.5 13 5 15.5V19l2.5-2M16.5 13l2.5 2.5V19l-2.5-2M10.5 19v2M13.5 19v2"/><circle cx="12" cy="10" r="1.8"/></symbol>
+  <symbol id="i-stream" viewBox="0 0 24 24"><path d="M3 12h4l2.5-7 5 14 2.5-7h4"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9.5A1.7 1.7 0 0 0 6.5 21h11a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7.5 15h9"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M8 20h8M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5a2.1 2.1 0 0 1 3 3L8 19zM14 7l3 3"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6 6.5h.01M9 6.5h.01"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v5c0 5-3.5 8.5-8 10-4.500-1.500-8-5-8-10V6zM8.500 12l2.500 2.500 4.500-5"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.500V16c3.500 3 8.500 3 12 0v-4.500M22 9v6"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.500 14 7 21l5-2.500 5 2.500-1.500-7"/></symbol>
+</svg>
+
+<div class="actions">
+<a href="https://drive.google.com/uc?export=download&amp;id=15cabu2YwV5OVksxHAOa9OrvbSDpRJjeq" aria-label="Download Resume" data-fr-label="Télécharger le CV">
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+  </svg>
+  <span data-fr="CV">Resume</span>
+</a>
+<button class="language" id="languageToggle" type="button" aria-label="FR – Switch to French" data-fr-label="EN – Passer à l’anglais">
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="9"/>
+    <ellipse cx="12" cy="12" rx="4" ry="9"/>
+    <path d="M3 12h18"/>
+  </svg>
+  <span data-fr="EN">FR</span>
+</button>
+<button class="toggle" id="themeToggle" type="button" aria-label="Toggle color theme" data-fr-label="Changer de thème">
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+    <path class="moon" d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/>
+    <g class="sun">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+    </g>
+  </svg>
+</button>
+</div>
+
+<div class="page">
+<header>
+  <h1><span class="square" aria-hidden="true"></span>Abdessamad El Allali</h1>
+  <p data-fr="Développeur logiciel">Software Developer</p>
+  <p data-fr="Je développe des applications web avec TypeScript, React et Node.js. En C et en C++, j’ai notamment réalisé un interpréteur de commandes et un serveur IRC.">I build web applications with TypeScript, React and Node.js. My background in C and C++ includes building a shell and an IRC server.</p>
+  <p data-fr="Je suis à la recherche de nouvelles opportunités en développement logiciel.">I'm open to new software development opportunities.</p>
+  <p class="links">
+    <a href="https://github.com/abel-all">GitHub</a>
+    <a href="https://ma.linkedin.com/in/abdessamad-el-allali">LinkedIn</a>
+    <a href="https://drive.google.com/file/d/15cabu2YwV5OVksxHAOa9OrvbSDpRJjeq/view?usp=sharing" data-fr="CV">Resume</a>
+    <a href="mailto:abdessamadelallali2@gmail.com" data-fr="E-mail">Email</a>
+  </p>
+</header>
+
+<main>
+  <section>
+    <h2 data-fr="À propos">About</h2>
+    <div class="data">
+    <p data-fr="Après mes études à l’Université Sultan Moulay Slimane, j’ai rejoint l’école 1337. J’y ai consacré plus de 5 000 heures à la réalisation de projets et à la revue de code avec d’autres étudiants.">After studying at Sultan Moulay Slimane University, I joined 1337 Coding School. There, I spent over 5,000 hours working on projects and reviewing code with other students.</p>
+    <p data-fr="J’aime travailler aussi bien sur l’interface que sur le serveur. Je transforme des maquettes Figma en interfaces accessibles et adaptées à tous les écrans, et je développe des API avec Express. J’utilise Docker pour simplifier la mise en place des environnements de développement et de test.">I enjoy working on both sides of a web application, from turning Figma designs into accessible, responsive interfaces to building APIs with Express. I use Docker to make it easier to set up development and testing environments.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-fr="Expérience">Experience</h2>
+    <div class="data">
+    <article class="entry job"><svg class="icon" aria-hidden="true"><use href="#i-rocket"/></svg>
+    <h3 data-fr="Stagiaire en développement full stack, Linkopus Consulting">Full-Stack Developer Intern, Linkopus Consulting</h3>
+    <p class="meta" data-fr="Janvier 2025 – mai 2025">January 2025 – May 2025</p>
+    <p data-fr="J’ai contribué au développement d’outils de recrutement basés sur l’IA, côté client et côté serveur, pour des équipes au Maroc et dans d’autres pays d’Afrique.">I worked on the frontend and backend of AI-powered recruitment tools for hiring teams in Morocco and across Africa.</p>
+    <p class="meta">React, Node.js, Express, Material UI</p>
+    </article>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-fr="Projets">Projects</h2>
+    <ul class="data">
+      <li class="entry"><svg class="icon" aria-hidden="true"><use href="#i-window"/></svg>
+        <strong>Shortly</strong><span data-fr=" : J’ai conçu et développé l’interface d’un raccourcisseur d’URL. Mon coéquipier a développé la partie serveur avec Spring Boot.">: I designed and built the frontend for a URL shortener. A teammate built the backend with Spring Boot.</span>
+        <div class="meta">Next.js, TypeScript</div>
+        <div class="links"><a href="https://github.com/abel-all/ShortLink" data-fr="Code source">Source</a></div>
+      </li>
+      <li class="entry"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg>
+        <strong>Ping!</strong><span data-fr=" : Au sein d’une équipe de cinq personnes, j’ai développé l’interface d’un site de tournois de tennis de table.">: I handled the frontend for a table tennis tournament website with four teammates.</span>
+        <div class="meta">React</div>
+        <div class="links"><a href="https://github.com/abel-all/ft_transcendence" data-fr="Code source">Source</a></div>
+      </li>
+      <li class="entry"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg>
+        <strong>DockerSphere</strong><span data-fr=" : J’ai écrit des Dockerfiles sur mesure et utilisé Docker Compose pour faire fonctionner plusieurs conteneurs ensemble.">: I wrote custom Dockerfiles and used Docker Compose to run multiple containers together.</span>
+        <div class="meta">Docker, Docker Compose</div>
+        <div class="links"><a href="https://github.com/abel-all/Inception" data-fr="Code source">Source</a></div>
+      </li>
+      <li class="entry"><svg class="icon" aria-hidden="true"><use href="#i-stream"/></svg>
+        <strong>IRCaster</strong><span data-fr=" : En binôme, j’ai développé un serveur IRC avec messagerie en temps réel, canaux privés et authentification des utilisateurs.">: A teammate and I built an IRC server with real-time messaging, private channels and user authentication.</span>
+        <div class="meta">C++</div>
+        <div class="links"><a href="https://github.com/y-chahbi/IRC" data-fr="Code source">Source</a></div>
+      </li>
+      <li class="entry"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
+        <strong>ShellCraft</strong><span data-fr=" : En binôme, j’ai créé un interpréteur de commandes simple.">: A teammate and I built a simple command-line shell.</span>
+        <div class="meta">C</div>
+        <div class="links"><a href="https://github.com/abel-all/ShellCraft" data-fr="Code source">Source</a></div>
+      </li>
+      <li class="entry"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg>
+        <strong>StackSort</strong><span data-fr=" : J’ai conçu un algorithme qui trie des entiers à l’aide de deux piles en minimisant le nombre d’opérations.">: I wrote an algorithm that sorts integers using two stacks and minimizes the number of operations.</span>
+        <div class="meta" data-fr="Structures de données et algorithmes">Data structures and algorithms</div>
+        <div class="links"><a href="https://github.com/abel-all/StackSort" data-fr="Code source">Source</a></div>
+      </li>
+      <li class="entry"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>
+        <strong>Cub3d</strong><span data-fr=" : En binôme, j’ai créé un jeu en 3D où l’on explore un labyrinthe en vue à la première personne.">: A teammate and I built a 3D game where players navigate a maze from a first-person perspective.</span>
+        <div class="meta" data-fr="Développement de jeux vidéo">Game development</div>
+        <div class="links"><a href="https://github.com/abel-all/cub3D" data-fr="Code source">Source</a></div>
+      </li>
+      <li class="entry"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg>
+        <strong>NetPractice</strong><span data-fr=" : J’ai configuré de petits réseaux pour comprendre le fonctionnement de l’adressage TCP/IP.">: I configured small networks to learn how TCP/IP addressing works.</span>
+        <div class="meta" data-fr="Réseaux, TCP/IP">Networking, TCP/IP</div>
+        <div class="links"><a href="https://github.com/abel-all/NetPractice" data-fr="Code source">Source</a></div>
+      </li>
+      <li class="entry"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+        <strong>Philosophers</strong><span data-fr=" : J’ai exploré les threads et les processus en programmant une solution au problème du dîner des philosophes.">: I explored threads and processes by implementing a solution to the dining philosophers problem.</span>
+        <div class="meta" data-fr="C, programmation concurrente">C, concurrent programming</div>
+        <div class="links"><a href="https://github.com/abel-all/Philosophers" data-fr="Code source">Source</a></div>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 data-fr="Compétences">Skills</h2>
+    <div class="data">
+    <p class="entry"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><strong data-fr="Langages :">Languages:</strong> C, C++, JavaScript, TypeScript</p>
+    <p class="entry"><svg class="icon" aria-hidden="true"><use href="#i-window"/></svg><strong data-fr="Côté client :">Frontend:</strong> React, Next.js, Tailwind CSS, Material UI, HTML, CSS</p>
+    <p class="entry"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg><strong data-fr="Côté serveur :">Backend:</strong> Node.js, Express, MongoDB, PostgreSQL</p>
+    <p class="entry"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><strong data-fr="Outils :">Tools:</strong> Docker, Jest, Cypress, Figma</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-fr="Formation">Education</h2>
+    <ul class="data">
+      <li class="entry"><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg><span data-fr="École 1337, réseau 42 (2026)">1337 Coding School, 42 Network (2026)</span></li>
+      <li class="entry"><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg><span data-fr="Université Sultan Moulay Slimane (2022)">Sultan Moulay Slimane University (2022)</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Certifications</h2>
+    <ul class="data">
+      <li class="entry"><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg><a href="https://www.credly.com/org/42/badge/42-cursus-developer-level-15" data-fr="Développeur – Niveau 15">Developer – Level 15</a>, 1337 Coding School</li>
+      <li class="entry"><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg><a href="https://www.freecodecamp.org/certification/abel-all/back-end-development-and-apis" data-fr="Développement back-end et API">Back End Development and APIs</a>, freeCodeCamp</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <div class="data">
+    <p><span data-fr="Vous souhaitez me proposer un poste ou discuter de programmation ? Écrivez-moi ou appelez-moi au ">Have a role in mind or want to talk about code? Email me or call </span><a href="tel:+212691821246">+212 691 821 246</a>.</p>
+    <p><a href="mailto:abdessamadelallali2@gmail.com">abdessamadelallali2@gmail.com</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Abdessamad El Allali.</footer>
+</div>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    const translations = Array.from(document.querySelectorAll('[data-fr], [data-fr-label]'), element => {
+      const attribute = element.hasAttribute('data-fr-label') ? 'aria-label' :
+        element.tagName === 'META' ? 'content' : null;
+      const en = attribute ? element.getAttribute(attribute) : element.textContent;
+      const fr = element.dataset.frLabel || element.dataset.fr;
+      return { element, attribute, en, fr };
+    });
+
+    function setLanguage(language) {
+      root.lang = language;
+      for (const entry of translations) {
+        if (entry.attribute) entry.element.setAttribute(entry.attribute, entry[language]);
+        else entry.element.textContent = entry[language];
+      }
+    }
+
+    try {
+      if (localStorage.getItem('portfolio-language') === 'fr') setLanguage('fr');
+    } catch { /* Storage may be disabled for local files. */ }
+
+    document.getElementById('languageToggle').addEventListener('click', () => {
+      setLanguage(root.lang === 'en' ? 'fr' : 'en');
+      try { localStorage.setItem('portfolio-language', root.lang); } catch {}
+    });
+
+    var button = document.getElementById('themeToggle');
+    button.addEventListener('click', function () {
+      root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  })();
+</script>
+</body>
+</html>
