@@ -8,19 +8,24 @@
 
 :root {
   color-scheme: dark;
-  --bg: #101115;
-  --surface: #18191f;
-  --text: #f6f6fa;
-  --secondary: #d4d4de;
-  --body: #b3b4c2;
-  --muted: #a1a2b1;
-  --line: #2b2c35;
-  --outline: #3c3d48;
-  --accent: #aca7ff;
-  --button: #ada9ff;
-  --on-button: #16152a;
-  --tag: #24252e;
-  --green: #58dba6;
+  --bg: #000;
+  --hero: #101012;
+  --surface: #1c1c1e;
+  --text: #fff;
+  --secondary: #e5e5ea;
+  --body: #bcbcc2;
+  --muted: #a1a1a6;
+  --line: #29292b;
+  --outline: #3a3a3c;
+  --tag: #2c2c2e;
+  --green: #30d158;
+  --blue: #0091ff;
+  --accent: #5cb8ff;
+  --button: color-mix(in srgb, var(--blue) 58%, #002099);
+  --on-button: #fff;
+  --glass: rgb(48 48 52 / 62%);
+  --glass-rim: rgb(255 255 255 / 40%);
+  --glass-shadow: rgb(0 0 0 / 38%);
   --header: 5rem;
   --section-space: clamp(3rem, 4.5vw, 4rem);
   --indent: clamp(1.125rem, 2.25vw, 1.625rem);
@@ -33,19 +38,24 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #fbfbfe;
+  --bg: #eaeaec;
+  --hero: #e2e3e7;
   --surface: #fff;
-  --text: #181823;
-  --secondary: #333346;
-  --body: #505269;
-  --muted: #646579;
-  --line: #e1e1ec;
-  --outline: #cbcbde;
-  --accent: #5c50c9;
-  --button: #594ac9;
-  --on-button: white;
-  --tag: #f0f0f7;
-  --green: #108860;
+  --text: #1d1d1f;
+  --secondary: #2c2c2e;
+  --body: #48484a;
+  --muted: #636366;
+  --line: #d6d6db;
+  --outline: #b9b9c0;
+  --tag: #f2f2f7;
+  --green: #34c759;
+  --blue: #0088ff;
+  --accent: color-mix(in srgb, var(--blue) 74%, black);
+  --button: #458ef6;
+  --glass: rgb(239 239 239 / 50%);
+  --glass-rim: #fff;
+  --glass-reflection: rgb(255 255 255 / 48%);
+  --glass-shadow: rgb(0 0 0 / 13%);
 }
 
 * { box-sizing: border-box; }
@@ -119,8 +129,8 @@ button {
   cursor: pointer;
 }
 a, button { transition: color .16s, background-color .16s, border-color .16s; }
-a:hover, button:hover { color: var(--accent); }
-:focus-visible { outline: .15rem solid var(--accent); outline-offset: .25rem; border-radius: .25rem; }
+a:where(:not(.glass)):hover { color: var(--accent); }
+:focus-visible { outline: .15rem solid var(--accent); outline-offset: .25rem; }
 ::selection { color: var(--on-button); background: var(--button); }
 .icon {
   flex: none;
@@ -141,6 +151,79 @@ a:hover, button:hover { color: var(--accent); }
   white-space: nowrap;
 }
 .skip:focus { position: fixed; inset: 1rem auto auto 1rem; padding: .5rem 1rem; background: var(--bg); z-index: 5; }
+
+/* Clear glass for secondary actions, blue glass for primary actions. */
+button, .glass {
+  position: relative;
+  border-radius: 999px;
+  color: var(--secondary);
+  background:
+    radial-gradient(ellipse at 50% 0, #ffffff3d, transparent 60%) left top / 55% 45% no-repeat,
+    linear-gradient(160deg, #ffffff12, transparent 35% 68%, #ffffff1a),
+    var(--glass);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  box-shadow:
+    inset 0 0 0 1px #8080801f,
+    inset 0 1px 4px #ffffff1a,
+    inset 0 -2px 5px #ffffff14,
+    0 1px 3px var(--glass-shadow),
+    0 5px 16px var(--glass-shadow);
+}
+/* Reflections along opposite edges leave the middle transparent. */
+button::before, .glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(150deg, var(--glass-rim) 5%, transparent 41% 60%, var(--glass-rim));
+  mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.primary, .project-controls button:enabled {
+  --glass: color-mix(in srgb, var(--button) 88%, transparent);
+  --glass-rim: #ffffff99;
+  --glass-shadow: color-mix(in srgb, var(--blue) 20%, transparent);
+  color: var(--on-button);
+}
+button:disabled { color: var(--muted); cursor: default; opacity: .65; }
+@media (hover: hover) {
+  button:enabled:hover, .glass:hover {
+    background-position: right top, center;
+    background-color: color-mix(in srgb, var(--glass) 88%, var(--accent));
+  }
+}
+button:enabled:active, .glass:active {
+  background-color: color-mix(in srgb, var(--glass) 85%, black);
+}
+
+/* Light glass picks up nearby colors through a shallow blur. */
+@media not (prefers-reduced-transparency: reduce) {
+  :root[data-theme="light"] :is(button, .glass) {
+    background-image: none;
+    -webkit-backdrop-filter: blur(3.5px) contrast(115%) brightness(125%);
+    backdrop-filter: blur(3.5px) contrast(115%) brightness(125%);
+    box-shadow:
+      inset 2px 3px 9px rgb(0 0 0 / 4%),
+      inset -2px -3px 8px var(--glass-reflection),
+      0 7px 24px -3px var(--glass-shadow);
+  }
+  :root[data-theme="light"] :is(button, .glass)::before {
+    background: linear-gradient(150deg, var(--glass-rim) 15%, transparent 46% 54%, var(--glass-rim) 90%);
+  }
+  :root[data-theme="light"] :is(.primary, .project-controls button:enabled) {
+    /* The tint composites to #458ef6 over a white backdrop. */
+    --glass: rgb(0 100 243 / 73%);
+    --glass-rim: rgb(179 226 255 / 85%);
+    --glass-reflection: rgb(96 204 255 / 24%);
+    --glass-shadow: rgb(13 36 71 / 13%);
+    -webkit-backdrop-filter: blur(3.5px) grayscale(100%) contrast(130%);
+    backdrop-filter: blur(3.5px) grayscale(100%) contrast(130%);
+  }
+  :root[data-theme="light"] .primary { text-shadow: 0 1px 2px rgb(0 43 120 / 50%); }
+}
 
 /* Run a guide beside each group and curve it toward the last row. */
 .guide, .project p {
@@ -167,8 +250,12 @@ a:hover, button:hover { color: var(--accent); }
   background: var(--bg);
   color: var(--secondary);
 }
-@supports (backdrop-filter: blur(1px)) {
-  .site-header { background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(18px); }
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .site-header {
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    -webkit-backdrop-filter: saturate(160%) blur(22px);
+    backdrop-filter: saturate(160%) blur(22px);
+  }
 }
 .header-inner, nav, .actions, .brand, .actions > *, .hero-links, .hero-links a,
 .text-link, .credentials a, address a, .email-row, footer, footer a {
@@ -185,7 +272,6 @@ a:hover, button:hover { color: var(--accent); }
   white-space: nowrap;
 }
 .brand img { width: 2.125rem; height: auto; }
-[data-theme="light"] .brand img { filter: brightness(.64) saturate(2); }
 nav { gap: clamp(1.125rem, 2.45vw, 2.125rem); margin-left: 4.5rem; }
 nav a, .actions { font-size: .90625rem; font-weight: 510; }
 nav a { position: relative; padding: .65rem 0; color: var(--body); }
@@ -198,27 +284,17 @@ nav a[aria-current]::after {
   background: currentColor;
   border-radius: 2px;
 }
-.actions { gap: .35rem; }
+.actions { gap: .625rem; }
 .actions > *, #menuToggle, #copyEmail {
   justify-content: center;
-  border-radius: .55rem;
   min-height: 2.625rem;
   min-width: 2.625rem;
   gap: .45rem;
 }
-.actions > button:hover, #menuToggle:hover, #copyEmail:hover { background: var(--tag); }
-#languageToggle { padding: 0 .5rem; }
+#languageToggle { padding: 0 .8rem; }
 #languageToggle .icon { width: 1.125rem; }
-.resume {
-  margin-left: .7rem;
-  min-height: 2.45rem;
-  padding: 0 .95rem;
-  border: 1px solid var(--outline);
-  color: var(--text);
-  font-weight: 540;
-}
+.resume { padding: 0 1rem; font-weight: 540; }
 .resume .icon { width: 1.0625rem; }
-.resume:hover { border-color: var(--accent); color: var(--accent); }
 #menuToggle { display: none; }
 
 /* Introduction */
@@ -228,7 +304,7 @@ nav a[aria-current]::after {
   align-items: center;
   text-align: center;
   padding-block: clamp(2.25rem, 5.5vh, 4rem) clamp(3rem, 7vh, 5rem);
-  background: color-mix(in srgb, var(--bg) 97.5%, var(--text));
+  background: var(--hero);
 }
 .portrait {
   position: relative;
@@ -292,31 +368,23 @@ nav a[aria-current]::after {
 .hero-links {
   margin-top: 1.625rem;
   gap: .875rem;
-  color: var(--secondary);
 }
 .hero-links a { min-width: 2.75rem; min-height: 2.75rem; justify-content: center; }
 .hero-links .icon { width: 1.375rem; height: 1.375rem; }
-.primary {
-  background: var(--button);
-  border-radius: 2rem;
-  padding: .5rem 1.4rem;
-  color: var(--on-button);
-  font-weight: 540;
-}
-.primary:hover { color: var(--on-button); background: color-mix(in srgb, var(--button) 80%, var(--text)); }
+.primary { padding: .5rem 1.4rem; font-weight: 560; }
 
 /* Work */
 main > section:not(.hero) { padding-block: var(--section-space); }
 main > #projects { padding-top: calc(var(--section-space) - .8rem); }
 .text-link {
   color: var(--accent);
+  padding-inline: 1rem;
   font-size: .9375rem;
   font-weight: 540;
   gap: .42rem;
   min-height: 2.75rem;
   width: fit-content;
 }
-.text-link:hover { color: var(--text); }
 .text-link .icon { width: 1.15rem; height: 1.15rem; stroke-width: 2; }
 .project-gallery {
   --guide-end: 1.5rem;
@@ -339,12 +407,7 @@ main > #projects { padding-top: calc(var(--section-space) - .8rem); }
   place-items: center;
   width: 3rem;
   height: 3rem;
-  border-radius: 50%;
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
 }
-.project-controls button:hover { background: color-mix(in srgb, var(--accent) 26%, var(--bg)); }
-.project-controls button:disabled { color: var(--muted); background: var(--tag); cursor: default; }
 .project-controls .icon { width: 1.65rem; height: 1.65rem; stroke-width: 2.2; }
 #previousProject .icon { transform: rotate(90deg); }
 #nextProject .icon { transform: rotate(-90deg); }
@@ -474,8 +537,7 @@ address a { gap: .85rem; min-height: 2.75rem; width: fit-content; }
 address a .icon { color: var(--accent); }
 .email-row { gap: .45rem; margin-bottom: .4rem; position: relative; width: fit-content; max-width: 100%; }
 #copyEmail, #menuToggle { align-items: center; }
-#copyEmail { display: flex; color: var(--muted); }
-#copyEmail:hover { color: var(--accent); }
+#copyEmail { display: flex; }
 #copyEmail .icon { width: 1.125rem; }
 #copyStatus:not(:empty) {
   position: absolute;
@@ -488,11 +550,13 @@ address a .icon { color: var(--accent); }
   border-radius: .33rem;
 }
 footer { padding-block: 1.75rem; justify-content: space-between; font-size: .875rem; color: var(--muted); gap: 1rem; }
-footer a { min-height: 2.75rem; gap: .4rem; white-space: nowrap; }
+footer a { padding-inline: .9rem; min-height: 2.75rem; gap: .4rem; white-space: nowrap; }
 footer .icon { width: 1rem; }
 
 @media (prefers-reduced-motion: no-preference) {
   html, .project-list { scroll-behavior: smooth; }
+  button, .glass { transition: background-color .16s, background-position .35s, color .16s, scale .2s, opacity .2s; }
+  button:enabled:active, .glass:active { scale: .95; }
   .cover img, .brand img, .project .icon { transition: transform .22s ease; }
   .project:hover .cover img { transform: translateY(-.25rem); }
   .project a:hover .icon { transform: translate(.12rem, -.12rem); }
@@ -500,6 +564,12 @@ footer .icon { width: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   a, button, .project { transition: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .site-header { background: var(--bg); }
+  button, .glass { --glass: var(--surface); }
+  .primary, .project-controls button:enabled { --glass: var(--button); }
+  .site-header, button, .glass { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
 @media (max-width: 68rem) {
@@ -541,7 +611,8 @@ footer .icon { width: 1rem; }
 }
 @media (48rem < width <= 60rem), (max-width: 32rem) {
   address a { gap: .55rem; }
-  .email-row { gap: 0; }
+  .email-row { gap: .375rem; }
+  #copyEmail { min-width: 2.375rem; min-height: 2.375rem; }
 }
 @media (48rem < width <= 60rem) {
   .skills { column-gap: .75rem; }
@@ -565,12 +636,13 @@ footer .icon { width: 1rem; }
 @media (max-width: 40rem) {
   .brand { font-size: 1.15rem; gap: .52rem; }
   .brand img { width: 1.84rem; }
-  .actions { gap: 0; }
-  .resume { margin-left: .45rem; padding-inline: .7rem; }
+  .actions { gap: .45rem; }
+  .resume { padding-inline: .7rem; }
 }
 @media (max-width: 32rem) {
-  .header-inner { gap: .12rem; }
-  .header-inner .resume { min-width: 2.35rem; min-height: 2.35rem; margin-inline: .15rem .4rem; padding: 0; }
+  .header-inner { gap: .45rem; }
+  .actions > *, #menuToggle { min-width: 2.375rem; min-height: 2.375rem; }
+  .resume { padding: 0; }
   .resume span { display: none; }
   .summary { text-wrap: balance; }
   .hero-links { gap: .5rem; }
@@ -583,5 +655,8 @@ footer .icon { width: 1rem; }
 }
 @media (max-width: 24rem) {
   #languageToggle .icon, #email .icon { display: none; }
-  footer { font-size: .75rem; }
+  #languageToggle { padding: 0; }
+  #email { font-size: .875rem; }
+  footer { font-size: .75rem; gap: .5rem; }
+  footer a { padding-inline: .625rem; gap: .25rem; }
 }
