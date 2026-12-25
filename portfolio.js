@@ -4,9 +4,10 @@ const nav = document.querySelector('nav');
 const menu = document.getElementById('menuToggle');
 const language = document.getElementById('languageToggle');
 const palette = document.getElementById('themeToggle');
-const projects = document.getElementById('projects');
-const projectToggle = document.getElementById('projectToggle');
-const moreProjects = document.getElementById('moreProjects');
+const projectList = document.getElementById('projectList');
+const projectCards = Array.from(projectList.children);
+const previousProject = document.getElementById('previousProject');
+const nextProject = document.getElementById('nextProject');
 const copyEmail = document.getElementById('copyEmail');
 
 // Keep the page usable when storage or JavaScript is unavailable.
@@ -43,21 +44,49 @@ palette.addEventListener('click', () => {
   savePreference('portfolio-theme', root.dataset.theme);
 });
 
-function setExpanded(expanded) {
-  projectToggle.setAttribute('aria-expanded', expanded);
-  projects.classList.toggle('expanded', expanded);
-  moreProjects.hidden = !expanded;
+let activeProject = projectCards[0];
+
+function showProject(card, behavior = 'auto') {
+  if (!card) return;
+  activeProject = card;
+  projectList.scrollTo({ left: card.offsetLeft - projectCards[0].offsetLeft, behavior });
 }
-setExpanded(false);
-projectToggle.addEventListener('click', () => {
-  setExpanded(moreProjects.hidden);
-  // Bring the grid into view when the button was near the bottom of the screen.
-  if (!moreProjects.hidden && projects.getBoundingClientRect().top > header.offsetHeight) {
-    projects.scrollIntoView();
-  }
+
+function updateProjectControls() {
+  previousProject.disabled = projectList.scrollLeft <= 1;
+  nextProject.disabled = projectList.scrollLeft + projectList.clientWidth >= projectList.scrollWidth - 1;
+
+  // Sync swipes at snap points without losing the destination during rapid clicks.
+  const position = projectCards[0].offsetLeft + projectList.scrollLeft;
+  const snapped = nextProject.disabled ? projectCards.at(-1)
+    : projectCards.find(card => Math.abs(card.offsetLeft - position) <= 1);
+  if (snapped) activeProject = snapped;
+}
+
+previousProject.addEventListener('click', () => showProject(activeProject.previousElementSibling));
+nextProject.addEventListener('click', () => showProject(activeProject.nextElementSibling));
+projectList.addEventListener('scroll', updateProjectControls, { passive: true });
+new ResizeObserver(() => {
+  // Let the browser finish snapping a swipe before realigning the resized cards.
+  const card = activeProject;
+  requestAnimationFrame(() => {
+    showProject(card, 'instant');
+    updateProjectControls();
+  });
+}).observe(projectList);
+projectList.addEventListener('focusin', event => {
+  if (event.target.matches(':focus-visible')) showProject(event.target.closest('.project'));
+});
+projectList.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  const card = event.target.closest('.project');
+  if (!card || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  const target = event.key === 'ArrowRight' ? card.nextElementSibling : card.previousElementSibling;
+  target?.querySelector('a').focus();
 });
 
-for (const button of [language, palette, menu, projectToggle]) button.hidden = false;
+for (const control of [language, palette, menu, document.querySelector('.project-controls')]) control.hidden = false;
 
 function closeMenu() {
   menu.setAttribute('aria-expanded', 'false');
