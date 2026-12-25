@@ -227,10 +227,33 @@ nav a[aria-current]::after {
   padding-block: clamp(2.25rem, 5.5vh, 4rem) clamp(3rem, 7vh, 5rem);
   background: color-mix(in srgb, var(--bg) 97.5%, var(--text));
 }
-.art, .cover img { height: auto; image-rendering: pixelated; }
-.art {
-  width: min(60vw, clamp(14rem, 35vh, 21rem));
-  margin-bottom: 1.25rem;
+.portrait {
+  position: relative;
+  width: min(48vw, clamp(11rem, 26vh, 14.5rem));
+  margin-bottom: 1.875rem;
+  padding: .35rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 3rem color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.portrait-photo {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.portrait-photo img {
+  display: block;
+  width: 125%;
+  height: auto;
+  margin: -3% 0 0 -6%;
+}
+.portrait-stars {
+  position: absolute;
+  inset: 0 -30%;
+  width: 160%;
+  height: 100%;
+  color: var(--accent);
+  pointer-events: none;
 }
 .role {
   margin-top: .55rem;
@@ -365,6 +388,8 @@ main > #projects { padding-top: calc(var(--section-space) - .8rem); }
 }
 .cover img {
   width: min(52%, 17rem);
+  height: auto;
+  image-rendering: pixelated;
   z-index: 1;
   filter: drop-shadow(0 6px 9px #10112530);
 }

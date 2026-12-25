@@ -68,7 +68,20 @@
 
   <main class="wrap">
     <section id="home" class="hero" aria-labelledby="name">
-      <img class="art" src="./assets/workstation.png" alt="" width="192" height="154" fetchpriority="high">
+      <div class="portrait">
+        <div class="portrait-photo">
+          <img src="./assets/abdessamad-el-allali.jpeg" alt="Abdessamad El Allali" width="800" height="800" fetchpriority="high">
+        </div>
+        <svg class="portrait-stars" viewBox="0 0 320 200" fill="currentColor" aria-hidden="true">
+          <defs>
+            <path id="spark" d="M-1-9h2v4h2v2h2v2h4v2H5v2H3v2H1v4h-2V5h-2V3h-2V1h-4v-2h4v-2h2v-2h2Z"/>
+          </defs>
+          <use href="#spark" x="45" y="54"/>
+          <use href="#spark" x="277" y="128"/>
+          <path d="M257 29v12m-6-6h12M38 128v10m-5-5h10" stroke="currentColor" stroke-width="2"/>
+          <path opacity=".55" d="M15 87h3v3h-3zM77 21h3v3h-3zM64 159h4v4h-4zM292 72h4v4h-4zM245 170h3v3h-3z"/>
+        </svg>
+      </div>
       <h1 id="name">Abdessamad El Allali</h1>
       <p class="role" data-fr="Développeur logiciel">Software Developer</p>
       <p class="summary" data-fr="Je développe des applications web avec TypeScript, React et Node.js. J’ai aussi créé un interpréteur de commandes en C et un serveur IRC en C++.">I build web applications with TypeScript, React, and Node.js. I’ve also built a shell in C and an IRC server in C++.</p>
