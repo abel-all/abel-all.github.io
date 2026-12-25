@@ -25,7 +25,8 @@
   --section-space: clamp(3rem, 4.5vw, 4rem);
   --indent: clamp(1.125rem, 2.25vw, 1.625rem);
   --gutter: clamp(1.25rem, 5vw, 4.5rem);
-  --frame-padding: min(2.5rem, var(--gutter) - .5rem - 1px);
+  --divider-width: 3px;
+  --frame-padding: min(2.5rem, var(--gutter) - .5rem - var(--divider-width));
   --divider: color-mix(in srgb, var(--line) 65%, var(--outline));
 }
 
@@ -66,34 +67,35 @@ body {
   width: min(69rem, 100% - 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--frame-padding);
-  border-inline: 1px solid var(--divider);
+  border-inline: var(--divider-width) solid var(--divider);
 }
 main > section {
   margin-inline: calc(-1 * var(--frame-padding));
   padding-inline: var(--frame-padding);
 }
 .header-inner, main > section, footer { position: relative; }
-.header-inner { border-bottom: 1px solid var(--divider); }
-main > section + section, footer { border-top: 1px solid var(--divider); }
+.header-inner { border-bottom: var(--divider-width) solid var(--divider); }
+main > section + section, footer { border-top: var(--divider-width) solid var(--divider); }
 
 /* The two side borders form inward-facing triangles at each junction. */
 .header-inner::before, main > section + section::before, #about > div + div::before, footer::before {
+  --junction-offset: calc(-5px - var(--divider-width));
   content: "";
   position: absolute;
-  inset: -6px 0 auto;
-  height: 1px;
+  inset: var(--junction-offset) 0 auto;
+  height: var(--divider-width);
   border-block: 5px solid transparent;
   border-inline: 5px solid var(--divider);
   pointer-events: none;
 }
-.header-inner::before { top: auto; bottom: -6px; }
+.header-inner::before { top: auto; bottom: var(--junction-offset); }
 @media (width > 48rem) {
   .columns::after {
     content: "";
     position: absolute;
     inset-block: 0;
-    left: 50%;
-    width: 1px;
+    left: calc((100% - var(--divider-width)) / 2);
+    width: var(--divider-width);
     background: var(--divider);
     pointer-events: none;
   }
@@ -150,8 +152,8 @@ a:hover, button:hover { color: var(--accent); }
   inset-block: .125rem var(--guide-end, .5lh);
   inset-inline-start: .125rem;
   width: calc(var(--indent) / 2 - .125rem);
-  border-inline-start: 1px solid var(--outline);
-  border-bottom: 1px solid var(--outline);
+  border-inline-start: var(--divider-width) solid var(--outline);
+  border-bottom: var(--divider-width) solid var(--outline);
   border-end-start-radius: .625rem .875rem;
   pointer-events: none;
 }
@@ -172,7 +174,7 @@ a:hover, button:hover { color: var(--accent); }
   display: flex;
   align-items: center;
 }
-.header-inner { min-height: calc(var(--header) - 1px); justify-content: space-between; gap: 1.5rem; }
+.header-inner { min-height: calc(var(--header) - var(--divider-width)); justify-content: space-between; gap: 1.5rem; }
 .brand {
   color: var(--text);
   font-size: 1.3125rem;
@@ -434,12 +436,12 @@ main > #projects { padding-top: calc(var(--section-space) - .8rem); }
 }
 #about {
   --row-padding: calc(.75 * var(--section-space));
-  row-gap: calc(2 * var(--row-padding) + 1px);
+  row-gap: calc(2 * var(--row-padding) + var(--divider-width));
 }
 /* Span the frame at each new row, letting the taller column set its height. */
 #about > div + div::before {
   top: auto;
-  margin-top: calc(-1 * var(--row-padding) - 6px);
+  margin-top: calc(var(--junction-offset) - var(--row-padding));
   background: var(--divider) content-box;
 }
 @media (width > 48rem) {
@@ -517,8 +519,8 @@ footer .icon { width: 1rem; }
     gap: 0;
     padding: .5rem var(--frame-padding) 1rem;
     background: var(--bg);
-    border: 1px solid var(--divider);
-    margin-inline: -1px;
+    border: var(--divider-width) solid var(--divider);
+    margin-inline: calc(-1 * var(--divider-width));
     box-shadow: 0 1.5rem 1.5rem #08091a14;
     max-height: calc(100dvh - var(--header));
     overflow: auto;
