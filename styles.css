@@ -25,6 +25,8 @@
   --section-space: clamp(3rem, 4.5vw, 4rem);
   --gap: clamp(1rem, 1.7vw, 1.5rem);
   --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --frame-padding: min(2.5rem, var(--gutter) - .5rem - 1px);
+  --divider: color-mix(in srgb, var(--line) 65%, var(--outline));
 }
 
 :root[data-theme="light"] {
@@ -57,7 +59,47 @@ body {
   overflow-wrap: anywhere;
   -webkit-font-smoothing: antialiased;
 }
-.wrap { width: min(69rem, 100% - 2 * var(--gutter)); margin-inline: auto; }
+
+/* Keep the frame outside the content and join each section to both sides. */
+.wrap {
+  box-sizing: content-box;
+  width: min(69rem, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--frame-padding);
+  border-inline: 1px solid var(--divider);
+}
+main > section {
+  margin-inline: calc(-1 * var(--frame-padding));
+  padding-inline: var(--frame-padding);
+}
+.header-inner, main > section, footer { position: relative; }
+.header-inner { border-bottom: 1px solid var(--divider); }
+main > section + section, footer { border-top: 1px solid var(--divider); }
+
+/* The two side borders form inward-facing triangles at each junction. */
+.header-inner::before, main > section + section::before, #about > div + div::before, footer::before {
+  content: "";
+  position: absolute;
+  inset: -6px 0 auto;
+  height: 1px;
+  border-block: 5px solid transparent;
+  border-inline: 5px solid var(--divider);
+  pointer-events: none;
+}
+.header-inner::before { top: auto; bottom: -6px; }
+@media (width > 48rem) {
+  .hero::after, .columns::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: 50%;
+    width: 1px;
+    background: var(--divider);
+    pointer-events: none;
+  }
+  .hero::after { left: 56%; }
+}
+
 h1, h2, h3, p, ul, dl, dd { margin: 0; }
 ul { list-style: none; padding: 0; }
 h1, h2, h3 { color: var(--text); line-height: 1.2; text-wrap: balance; }
@@ -104,7 +146,6 @@ a:hover, button:hover { color: var(--accent); }
   top: 0;
   z-index: 4;
   background: var(--bg);
-  border-bottom: 1px solid var(--line);
   color: var(--secondary);
 }
 @supports (backdrop-filter: blur(1px)) {
@@ -164,7 +205,7 @@ nav a[aria-current]::after {
 /* Introduction */
 .hero {
   display: grid;
-  grid-template-columns: 57% 40%;
+  grid-template-columns: 54% 40%;
   align-items: center;
   justify-content: space-between;
   padding-block: clamp(3rem, min(5.6vw, 16vh - 4.75rem), 5rem);
@@ -241,7 +282,6 @@ nav a[aria-current]::after {
 .art img { width: 93%; }
 
 /* Work */
-main > section:not(.hero), footer { border-top: 1px solid var(--line); }
 main > section:not(.hero) { padding-block: var(--section-space); }
 main > #projects { padding-top: calc(var(--section-space) - .8rem); }
 .section-head { gap: 1rem; justify-content: space-between; margin-bottom: 1.5rem; }
@@ -334,6 +374,19 @@ main > #projects { padding-top: calc(var(--section-space) - .8rem); }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 3rem 8%;
 }
+#about {
+  --row-padding: calc(.75 * var(--section-space));
+  row-gap: calc(2 * var(--row-padding) + 1px);
+}
+/* Span the frame at each new row, letting the taller column set its height. */
+#about > div + div::before {
+  top: auto;
+  margin-top: calc(-1 * var(--row-padding) - 6px);
+  background: var(--divider) content-box;
+}
+@media (width > 48rem) {
+  #about > div:nth-child(even)::before { content: none; }
+}
 .columns h2 { margin-bottom: 1.4rem; }
 .columns p + p { margin-top: .9rem; }
 .skills { display: grid; grid-template-columns: auto 1fr; gap: .9rem 1.65rem; }
@@ -403,9 +456,10 @@ footer .icon { width: 1rem; }
     inset: 100% 0 auto;
     display: grid;
     gap: 0;
-    padding: .5rem var(--gutter) 1rem;
+    padding: .5rem var(--frame-padding) 1rem;
     background: var(--bg);
-    border-block: 1px solid var(--line);
+    border: 1px solid var(--divider);
+    margin-inline: -1px;
     box-shadow: 0 1.5rem 1.5rem #08091a14;
     max-height: calc(100dvh - var(--header));
     overflow: auto;
@@ -414,7 +468,7 @@ footer .icon { width: 1rem; }
   nav a[aria-current]::after { display: none; }
   .header-inner:has(#menuToggle[hidden]) { flex-wrap: wrap; gap: 0; }
   #menuToggle[hidden] + nav { order: 1; position: static; display: flex; flex-wrap: wrap; padding: 0; border: 0; gap: .8rem; box-shadow: none; width: 100%; }
-  .hero { grid-template-columns: 60% 38%; }
+  .hero { grid-template-columns: 54% 38%; }
   .hero-links { gap: 1.125rem; font-size: .9rem; }
   .hero-links a { gap: .45rem; }
   .primary { padding-inline: 1rem; margin-right: 0; }
@@ -436,7 +490,7 @@ footer .icon { width: 1rem; }
 @media (max-width: 48rem) {
   :root { --header: 4.125rem; --section-space: 2.75rem; --gap: 1.25rem; }
   .header-inner { gap: .55rem; }
-  .hero { display: flex; flex-direction: column-reverse; text-align: center; gap: 1.25rem; padding: 2.25rem 0 3rem; }
+  .hero { display: flex; flex-direction: column-reverse; text-align: center; gap: 1.25rem; padding-block: 2.25rem 3rem; }
   .intro { width: 100%; }
   .art { width: min(55vw, 15rem); }
   .availability, .hero-links { justify-content: center; }
