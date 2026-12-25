@@ -23,6 +23,7 @@
   --green: #58dba6;
   --header: 5rem;
   --section-space: clamp(3rem, 4.5vw, 4rem);
+  --indent: clamp(1.125rem, 2.25vw, 1.625rem);
   --gutter: clamp(1.25rem, 5vw, 4.5rem);
   --frame-padding: min(2.5rem, var(--gutter) - .5rem - 1px);
   --divider: color-mix(in srgb, var(--line) 65%, var(--outline));
@@ -139,6 +140,23 @@ a:hover, button:hover { color: var(--accent); }
 }
 .skip:focus { position: fixed; inset: 1rem auto auto 1rem; padding: .5rem 1rem; background: var(--bg); z-index: 5; }
 
+/* Run a guide beside each group and curve it toward the last row. */
+.guide, .project p {
+  position: relative;
+  padding-inline-start: var(--indent);
+}
+.guide::before, .project p::before {
+  content: "";
+  position: absolute;
+  inset-block: .125rem var(--guide-end, .5lh);
+  inset-inline-start: .125rem;
+  width: calc(var(--indent) / 2 - .125rem);
+  border-inline-start: 1px solid var(--outline);
+  border-bottom: 1px solid var(--outline);
+  border-end-start-radius: .625rem .875rem;
+  pointer-events: none;
+}
+
 /* Navigation */
 .site-header {
   position: sticky;
@@ -234,6 +252,7 @@ nav a[aria-current]::after {
   letter-spacing: -.04em;
   line-height: 1.22;
 }
+.intro .guide { --guide-end: 1.4375rem; }
 .summary {
   max-width: 32.5rem;
   font-size: clamp(1rem, 1.44vw, 1.125rem);
@@ -293,15 +312,19 @@ main > #projects { padding-top: calc(var(--section-space) - .8rem); }
 }
 .text-link:hover { color: var(--text); }
 .text-link .icon { width: 1.15rem; height: 1.15rem; stroke-width: 2; }
+.project-gallery {
+  --guide-end: 1.5rem;
+  margin-top: 1.25rem;
+}
 .project-list {
   display: flex;
   gap: var(--frame-padding);
-  margin: 1.25rem calc(-1 * var(--frame-padding)) 1rem;
-  padding: .5rem var(--frame-padding);
+  margin: 0 calc(-1 * var(--frame-padding)) 1rem -.5rem;
+  padding: .5rem var(--frame-padding) .5rem .5rem;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--frame-padding);
+  scroll-padding-inline: .5rem var(--frame-padding);
 }
 .project-list:has(+ .project-controls:not([hidden])) { scrollbar-width: none; }
 .project-controls { display: flex; gap: .75rem; }
@@ -367,15 +390,22 @@ main > #projects { padding-top: calc(var(--section-space) - .8rem); }
 }
 .project h3 { margin: .9em var(--pad) .55rem; font-size: clamp(1.25rem, 2vw, 1.5rem); }
 .project a { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
-.project a::after { content: ""; position: absolute; inset: 0; border-radius: .875rem; }
+.project a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: .875rem; }
 .project a:focus-visible { outline: none; }
 .project a:focus-visible::after { outline: .15rem solid var(--accent); outline-offset: .25rem; }
 .project .icon { color: var(--muted); }
 .project:focus-within, .project:hover { border-color: var(--accent); }
 .project a:hover .icon, .project a:focus-visible .icon { color: var(--accent); }
-.project p { line-height: 1.62; margin: 0 var(--pad) 1.25rem; text-wrap: pretty; }
+.project p {
+  --guide-end: -.84rem; /* Extend to the middle of the first tag. */
+  flex-grow: 1;
+  line-height: 1.62;
+  margin-inline: var(--pad);
+  padding-bottom: 1.25rem;
+  text-wrap: pretty;
+}
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; }
-.project .tags { margin: auto var(--pad) var(--pad); }
+.project .tags { margin: 0 var(--pad) var(--pad); padding-inline-start: var(--indent); }
 .tags span {
   color: var(--secondary);
   background: var(--tag);
@@ -429,6 +459,7 @@ main > #projects { padding-top: calc(var(--section-space) - .8rem); }
 .credentials .icon { color: var(--accent); width: 1rem; }
 .credentials a:hover span { text-decoration: underline; text-underline-offset: .2em; }
 #contact p { max-width: 27rem; }
+#contact .guide { --guide-end: 1.375rem; }
 #contact .text-link { margin-top: .5rem; }
 address { align-self: center; font-style: normal; color: var(--secondary); }
 address a { gap: .85rem; min-height: 2.75rem; width: fit-content; }
@@ -503,7 +534,14 @@ footer .icon { width: 1rem; }
 @media (width > 48rem) and (max-height: 52rem) {
   :root { --header: 4.5rem; }
   main > #projects { padding-top: 2rem; }
-  .project-list { margin-top: 1rem; }
+  .project-gallery { margin-top: 1rem; }
+}
+@media (48rem < width <= 60rem), (max-width: 32rem) {
+  address a { gap: .55rem; }
+  .email-row { gap: 0; }
+}
+@media (48rem < width <= 60rem) {
+  .skills { column-gap: .75rem; }
 }
 @media (max-width: 48rem) {
   :root { --header: 4.125rem; --section-space: 2.75rem; }
@@ -511,20 +549,24 @@ footer .icon { width: 1rem; }
   .hero { display: flex; flex-direction: column-reverse; text-align: center; gap: 1.25rem; padding-block: 2.25rem 3rem; }
   .intro { width: 100%; }
   .art { width: min(55vw, 15rem); }
-  .availability, .hero-links { justify-content: center; }
-  .availability { margin: 0 0 .7rem; font-size: .84rem; }
+  .availability { justify-content: center; margin: 0 0 .7rem; font-size: .84rem; }
   h1 { font-size: clamp(1.6rem, 8.9vw, 2.95rem); }
   .role { font-size: clamp(1.32rem, 5.75vw, 1.75rem); margin: .35rem 0 1rem; }
-  .summary { max-width: 32rem; margin: auto; text-wrap: balance; }
+  .intro .guide { --guide-end: 1.375rem; max-width: 25rem; margin-inline: auto; text-align: start; }
   .hero-links { margin-top: 1.4rem; gap: 1.25rem; flex-wrap: wrap; }
   .hero-links a { min-height: 2.75rem; }
-  .project-list { margin-block: .75rem; }
+  .project-gallery { margin-top: .75rem; }
+  .project-list { margin-bottom: .75rem; }
   .project p { font-size: .9375rem; }
   .columns { grid-template-columns: 1fr; gap: 2.25rem; font-size: 1rem; }
   .columns h2 { margin-bottom: 1.1rem; }
   .job { margin-top: 1.35rem; margin-bottom: 0; }
   .credentials li { flex-direction: row; }
-  #contact { gap: .75rem; }
+  /* In one column, continue the contact guide down to the phone number. */
+  #contact { gap: 0; }
+  #contact > div .guide::before { bottom: 0; border-bottom: 0; border-radius: 0; }
+  address.guide { padding-top: .75rem; }
+  address.guide::before { top: 0; }
 }
 @media (max-width: 40rem) {
   .brand { font-size: 1.15rem; gap: .52rem; }
@@ -544,8 +586,6 @@ footer .icon { width: 1rem; }
   .skills dd + dt { margin-top: .65rem; }
   .credentials li { flex-direction: column; }
   address { font-size: .9rem; }
-  address a { gap: .55rem; }
-  .email-row { gap: 0; }
   footer { font-size: .8rem; }
 }
 @media (max-width: 24rem) {
