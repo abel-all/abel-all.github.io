@@ -26,6 +26,7 @@
   --indent: clamp(1.125rem, 2.25vw, 1.625rem);
   --gutter: clamp(1.25rem, 5vw, 4.5rem);
   --divider-width: 3px;
+  --curved-line-width: 2px;
   --frame-padding: min(2.5rem, var(--gutter) - .5rem - var(--divider-width));
   --divider: color-mix(in srgb, var(--line) 65%, var(--outline));
 }
@@ -152,8 +153,8 @@ a:hover, button:hover { color: var(--accent); }
   inset-block: .125rem var(--guide-end, .5lh);
   inset-inline-start: .125rem;
   width: calc(var(--indent) / 2 - .125rem);
-  border-inline-start: var(--divider-width) solid var(--outline);
-  border-bottom: var(--divider-width) solid var(--outline);
+  border-inline-start: var(--curved-line-width) solid var(--outline);
+  border-bottom: var(--curved-line-width) solid var(--outline);
   border-end-start-radius: .625rem .875rem;
   pointer-events: none;
 }
