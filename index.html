@@ -13,26 +13,6 @@
     document.documentElement.dataset.theme = theme;
   </script>
   <link rel="stylesheet" href="./styles.css">
-  <style>
-    /* The solid line breaks into three fading pixels. */
-    h1::after, h2::after {
-      --solid: linear-gradient(black 0 0);
-      content: "";
-      display: block;
-      width: 2.35em;
-      height: 5px;
-      margin-top: .5rem;
-      background: var(--accent);
-      mask: var(--solid) left center / calc(100% - 30px) 3px no-repeat,
-            var(--solid) right 20px center / 5px 5px no-repeat,
-            linear-gradient(#000a 0 0) right 10px center / 4px 4px no-repeat,
-            linear-gradient(#0006 0 0) right center / 3px 3px no-repeat;
-    }
-    h1::after {
-      width: 40%;
-      margin: .4375rem auto .0625rem;
-    }
-  </style>
   <script defer src="./portfolio.js"></script>
 </head>
 <body>
