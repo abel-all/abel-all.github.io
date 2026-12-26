@@ -58,7 +58,9 @@ function updateProjectControls() {
 
   // Sync swipes at snap points without losing the destination during rapid clicks.
   const position = projectCards[0].offsetLeft + projectList.scrollLeft;
-  const snapped = nextProject.disabled ? projectCards.at(-1)
+  // At the end, step back from the first fully visible card, even when several fit.
+  const snapped = nextProject.disabled
+    ? projectCards.find(card => card.offsetLeft >= position - 1)
     : projectCards.find(card => Math.abs(card.offsetLeft - position) <= 1);
   if (snapped) activeProject = snapped;
 }
@@ -83,7 +85,8 @@ projectList.addEventListener('keydown', event => {
   if (!card || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
   event.preventDefault();
   const target = event.key === 'ArrowRight' ? card.nextElementSibling : card.previousElementSibling;
-  target?.querySelector('a').focus();
+  const action = event.target.matches('.demo') ? '.demo' : '.repo';
+  target?.querySelector(action).focus();
 });
 
 for (const control of [language, palette, menu, document.querySelector('.project-controls')]) control.hidden = false;
