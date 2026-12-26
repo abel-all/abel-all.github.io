@@ -1,8 +1,8 @@
 @font-face {
-  font-family: Inter;
-  src: url("./assets/inter-latin.woff2") format("woff2");
+  font-family: "Google Sans";
+  src: url("./assets/google-sans-latin.woff2") format("woff2");
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400 700;
   font-display: swap;
 }
 
@@ -65,7 +65,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--body);
-  font: 1rem/1.68 Inter, system-ui, sans-serif;
+  font: 1rem/1.68 "Google Sans", system-ui, sans-serif;
   letter-spacing: -.012em;
   overflow-wrap: anywhere;
   -webkit-font-smoothing: antialiased;
