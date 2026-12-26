@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-fr="Abdessamad El Allali — Développeur logiciel">Abdessamad El Allali — Software Developer</title>
   <meta name="description" data-fr="Portfolio d’Abdessamad El Allali, développeur logiciel spécialisé en C, en C++ et en développement web." content="Portfolio of Abdessamad El Allali, a software developer with a background in C, C++ and web development.">
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./favicon.svg?v=2" type="image/svg+xml">
   <script>
     // Apply the preferred palette before the first paint.
     let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -13,6 +13,26 @@
     document.documentElement.dataset.theme = theme;
   </script>
   <link rel="stylesheet" href="./styles.css">
+  <style>
+    /* The solid line breaks into three fading pixels. */
+    h1::after, h2::after {
+      --solid: linear-gradient(black 0 0);
+      content: "";
+      display: block;
+      width: 2.35em;
+      height: 5px;
+      margin-top: .5rem;
+      background: var(--accent);
+      mask: var(--solid) left center / calc(100% - 30px) 3px no-repeat,
+            var(--solid) right 20px center / 5px 5px no-repeat,
+            linear-gradient(#000a 0 0) right 10px center / 4px 4px no-repeat,
+            linear-gradient(#0006 0 0) right center / 3px 3px no-repeat;
+    }
+    h1::after {
+      width: 40%;
+      margin: .4375rem auto .0625rem;
+    }
+  </style>
   <script defer src="./portfolio.js"></script>
 </head>
 <body>
@@ -36,9 +56,18 @@
   <a class="skip" href="#home" data-fr="Aller au contenu">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#home" aria-label="abel-all — Home" data-fr-label="abel-all — Accueil">
-        <img src="./favicon.svg" width="36" height="36" alt="">
-        abel-all
+      <a class="availability" href="#home">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <path fill="#4286ff" d="M8 8V4h2V2h8v2h2v4h-3V5h-6v3Z"/>
+          <path fill="#2760c9" d="M2 8h24v2h2v16h-2v2H2v-2H0V10h2Z"/>
+          <path fill="#4286ff" d="M0 18h4v2h20v-2h4v6h-2v2H2v-2H0Z"/>
+          <path fill="#5ca7ff" d="M0 10h28v4h-2v2h-4v2H6v-2H2v-2H0Z"/>
+          <path fill="#b0dbff" d="M2 8h24v2H2Z"/>
+          <path fill="#fff" d="M12 16h4v6h-4Z"/>
+          <circle cx="26" cy="25" r="6" fill="var(--green)" stroke="var(--bg)" stroke-width="2.5"/>
+        </svg>
+        <span data-fr="Disponible pour un poste">Available for work</span>
+        <span class="sr-only" data-fr=" – Accueil"> – Home</span>
       </a>
       <button type="button" id="menuToggle" aria-label="Menu" aria-controls="navigation" aria-expanded="false" hidden>
         <svg class="icon" aria-hidden="true"><use class="collapsed" href="#menu"/><use class="expanded" href="#close"/></svg>
@@ -90,7 +119,6 @@
         <a class="glass primary" href="mailto:abdessamadelallali2@gmail.com" data-fr="Me contacter">Get in touch</a>
         <a class="glass" href="https://ma.linkedin.com/in/abdessamad-el-allali" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg></a>
       </div>
-      <p class="availability" data-fr="Disponible pour un poste">Available for work</p>
     </section>
 
     <section id="projects" aria-labelledby="projectTitle">
