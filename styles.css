@@ -38,20 +38,18 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #eaeaec;
-  --hero: #e2e3e7;
+  --bg: #fff;
+  --hero: #f2f2f2;
   --surface: #fff;
   --text: #1d1d1f;
   --secondary: #2c2c2e;
   --body: #48484a;
   --muted: #636366;
-  --line: #d6d6db;
-  --outline: #b9b9c0;
+  --line: #e5e5ea;
+  --outline: #c7c7cc;
   --tag: #f2f2f7;
   --green: #34c759;
-  --blue: #0088ff;
-  --accent: color-mix(in srgb, var(--blue) 74%, black);
-  --button: #458ef6;
+  --accent: var(--button);
   --glass: rgb(239 239 239 / 50%);
   --glass-rim: #fff;
   --glass-reflection: rgb(255 255 255 / 48%);
@@ -152,8 +150,8 @@ a:where(:not(.glass)):hover { color: var(--accent); }
 }
 .skip:focus { position: fixed; inset: 1rem auto auto 1rem; padding: .5rem 1rem; background: var(--bg); z-index: 5; }
 
-/* Clear glass for secondary actions, blue glass for primary actions. */
-button, .glass {
+/* Clear glass for labels and secondary actions, blue glass for primary actions. */
+button, .glass, .tags span {
   position: relative;
   border-radius: 999px;
   color: var(--secondary);
@@ -167,11 +165,10 @@ button, .glass {
     inset 0 0 0 1px #8080801f,
     inset 0 1px 4px #ffffff1a,
     inset 0 -2px 5px #ffffff14,
-    0 1px 3px var(--glass-shadow),
-    0 5px 16px var(--glass-shadow);
+    var(--glass-drop, 0 1px 3px var(--glass-shadow), 0 5px 16px var(--glass-shadow));
 }
 /* Reflections along opposite edges leave the middle transparent. */
-button::before, .glass::before {
+button::before, .glass::before, .tags span::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -201,28 +198,23 @@ button:enabled:active, .glass:active {
 
 /* Light glass picks up nearby colors through a shallow blur. */
 @media not (prefers-reduced-transparency: reduce) {
-  :root[data-theme="light"] :is(button, .glass) {
+  :root[data-theme="light"] :is(button, .glass, .tags span):not(.primary, .project-controls button:enabled) {
     background-image: none;
     -webkit-backdrop-filter: blur(3.5px) contrast(115%) brightness(125%);
     backdrop-filter: blur(3.5px) contrast(115%) brightness(125%);
     box-shadow:
       inset 2px 3px 9px rgb(0 0 0 / 4%),
       inset -2px -3px 8px var(--glass-reflection),
-      0 7px 24px -3px var(--glass-shadow);
+      var(--glass-drop, 0 7px 24px -3px var(--glass-shadow));
   }
-  :root[data-theme="light"] :is(button, .glass)::before {
+  :root[data-theme="light"] :is(button, .glass, .tags span):not(.primary, .project-controls button:enabled)::before {
     background: linear-gradient(150deg, var(--glass-rim) 15%, transparent 46% 54%, var(--glass-rim) 90%);
   }
+  /* Map white to black and the light hero to #101010 behind the shared blue glass. */
   :root[data-theme="light"] :is(.primary, .project-controls button:enabled) {
-    /* The tint composites to #458ef6 over a white backdrop. */
-    --glass: rgb(0 100 243 / 73%);
-    --glass-rim: rgb(179 226 255 / 85%);
-    --glass-reflection: rgb(96 204 255 / 24%);
-    --glass-shadow: rgb(13 36 71 / 13%);
-    -webkit-backdrop-filter: blur(3.5px) grayscale(100%) contrast(130%);
-    backdrop-filter: blur(3.5px) grayscale(100%) contrast(130%);
+    -webkit-backdrop-filter: blur(16px) invert(100%) brightness(125%);
+    backdrop-filter: blur(16px) invert(100%) brightness(125%);
   }
-  :root[data-theme="light"] .primary { text-shadow: 0 1px 2px rgb(0 43 120 / 50%); }
 }
 
 /* Run a guide beside each group and curve it toward the last row. */
@@ -478,12 +470,12 @@ main > #projects { padding-top: calc(var(--section-space) - .8rem); }
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; }
 .project .tags { margin: 0 var(--pad) var(--pad); padding-inline-start: var(--indent); }
 .tags span {
-  color: var(--secondary);
-  background: var(--tag);
+  --glass-drop: 0 2px 7px -1px var(--glass-shadow);
   font-size: .79rem;
   font-weight: 470;
-  padding: .17rem .58rem;
-  border-radius: .34rem;
+  padding: .17rem .675rem;
+  text-align: center;
+  border-radius: 1rem;
 }
 .job { margin-top: 1.8rem; }
 .job-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem 1rem; }
@@ -568,8 +560,9 @@ footer .icon { width: 1rem; }
 @media (prefers-reduced-transparency: reduce) {
   .site-header { background: var(--bg); }
   button, .glass { --glass: var(--surface); }
+  .tags span { background: var(--tag); }
   .primary, .project-controls button:enabled { --glass: var(--button); }
-  .site-header, button, .glass { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .site-header, button, .glass, .tags span { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
 @media (max-width: 68rem) {
